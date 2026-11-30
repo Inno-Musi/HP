@@ -86,6 +86,24 @@ const coreServices = [
   },
 ]
 
+// 直営店舗（内容を直すときはここだけ書き換える）
+const ownedRestaurant = {
+  name: 'YUUM CAFE&DINING',
+  placeJa: 'コレド室町テラス 1F（東京・日本橋）',
+  placeEn: 'COREDO Muromachi Terrace 1F, Nihonbashi, Tokyo',
+  openJa: '2026年12月10日オープン',
+  openEn: 'Opening December 10, 2026',
+  descJa:
+    '企業の食の現場で培った運営を、街のお客様へ。プレートランチとコーヒー、夜はお酒と料理を楽しめるカフェダイニングです。',
+  descEn:
+    'The operations we have refined inside corporate dining, now open to the city — plate lunches and coffee by day, drinks and dishes by night.',
+  addressJa: '〒103-0022 東京都中央区日本橋室町3-2-1',
+  addressEn: '3-2-1 Nihonbashi-Muromachi, Chuo-ku, Tokyo 103-0022',
+  hoursJa: '11:00〜23:00',
+  hoursEn: '11:00–23:00',
+  url: 'https://yuum.jp',
+}
+
 export default async function ServicesPage({ params }: Props) {
   const { language } = await params
 
@@ -198,6 +216,58 @@ export default async function ServicesPage({ params }: Props) {
                 </Link>
               ))}
             </div>
+          </div>
+
+          {/* 直営店舗 */}
+          <div className="flex flex-col gap-y-6 max-w-[800px] lg:max-w-[1000px] w-full mx-auto">
+            <div className="flex items-center gap-x-3">
+              <span className="inline-block w-2 h-2 rounded-full bg-brass" />
+              <p className="text-sm font-roboto tracking-[0.2em] font-semibold text-zinc-500 uppercase">
+                {language === 'ja' ? '直営店舗 / Our Restaurant' : 'Our Restaurant'}
+              </p>
+            </div>
+            <a
+              href={ownedRestaurant.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-paper rounded-md shadow-sm border border-hairline px-6 md:px-10 py-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6 hover:shadow-md transition-shadow duration-200"
+            >
+              <div className="flex flex-col gap-y-3 max-w-[620px]">
+                <p className="text-xs font-roboto tracking-widest text-brass">
+                  {language === 'ja'
+                    ? ownedRestaurant.openJa
+                    : ownedRestaurant.openEn}
+                </p>
+                <p className="text-darkNavy font-bold text-2xl md:text-3xl font-roboto tracking-wide">
+                  {ownedRestaurant.name}
+                </p>
+                <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
+                  {language === 'ja'
+                    ? ownedRestaurant.descJa
+                    : ownedRestaurant.descEn}
+                </p>
+              </div>
+              <div className="flex flex-col gap-y-1 text-sm text-zinc-600 md:text-right shrink-0">
+                <p className="text-darkNavy font-semibold">
+                  {language === 'ja'
+                    ? ownedRestaurant.placeJa
+                    : ownedRestaurant.placeEn}
+                </p>
+                <p>
+                  {language === 'ja'
+                    ? ownedRestaurant.addressJa
+                    : ownedRestaurant.addressEn}
+                </p>
+                <p className="font-roboto">
+                  {language === 'ja'
+                    ? ownedRestaurant.hoursJa
+                    : ownedRestaurant.hoursEn}
+                </p>
+                <p className="text-xs font-roboto text-darkNavy pt-2 font-semibold group-hover:underline underline-offset-2">
+                  yuum.jp →
+                </p>
+              </div>
+            </a>
           </div>
 
           {/* CTA */}
