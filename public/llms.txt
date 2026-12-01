@@ -21,6 +21,10 @@
 - [人材支援](https://www.musico.co.jp/ja/talent): 採用・育成・派遣・業務委託・業務再設計の組み合わせ
 - [地方創生支援](https://www.musico.co.jp/ja/regional): 食・農・観光を掛け合わせた地域ブランディング
 
+## 直営店舗 / Our Restaurant
+
+- [YUUM CAFE&DINING](https://yuum.jp): MUSICOが運営するカフェダイニング。コレド室町テラス 1F（〒103-0022 東京都中央区日本橋室町3-2-1）。2026年12月10日オープン、営業時間 11:00〜23:00
+
 ## インサイト（解説記事）/ Insights
 
 現場運用の知見をもとにした実務者向けの解説記事です。各記事は英語版も同一slugで公開しています（`/en/insights/{slug}`）。
