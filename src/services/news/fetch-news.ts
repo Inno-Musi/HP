@@ -1,4 +1,5 @@
 import devSeed from './dev-seed.json'
+import { findLocalNews } from './local-news'
 import type { NewsItem } from './types'
 
 const devSeedDetail = (id: string): NewsItem | undefined =>
@@ -7,6 +8,9 @@ const devSeedDetail = (id: string): NewsItem | undefined =>
 export const fetchNewsDetail = async (
   id: string,
 ): Promise<NewsItem | null> => {
+  const local = findLocalNews(id)
+  if (local) return local
+
   try {
     const res = await fetch(`https://musico-hp.microcms.io/api/v1/news/${id}`, {
       headers: {
