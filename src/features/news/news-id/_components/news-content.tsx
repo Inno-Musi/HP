@@ -22,12 +22,12 @@ export const NewsContent = async ({ language, id }: Props) => {
   const newsUrl = getSiteUrl(`/${language}/news/${id}`)
   const imageUrlJa = news.fvImage
     ? news.fvImage.url
-    : '/musico-logo-bg-paper.png'
+    : '/musico-logo-bg-white.png'
   const imageUrlEn = news.fvImageEn
     ? news.fvImageEn.url
     : news.fvImage
       ? news.fvImage.url
-      : '/musico-logo-bg-paper.png'
+      : '/musico-logo-bg-white.png'
 
   const shareTitle =
     language === 'ja'
