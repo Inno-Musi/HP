@@ -92,7 +92,7 @@ const ownedRestaurant = {
   placeJa: 'コレド室町テラス 1F（東京・日本橋）',
   placeEn: 'COREDO Muromachi Terrace 1F, Nihonbashi, Tokyo',
   openJa: '2026年12月10日オープン',
-  openEn: 'Opening December 10, 2026',
+  openEn: 'Opened December 10, 2026',
   descJa:
     '企業の食の現場で培った運営を、街のお客様へ。プレートランチとコーヒー、夜はお酒と料理を楽しめるカフェダイニングです。',
   descEn:
@@ -101,7 +101,7 @@ const ownedRestaurant = {
   addressEn: '3-2-1 Nihonbashi-Muromachi, Chuo-ku, Tokyo 103-0022',
   hoursJa: '11:00〜23:00',
   hoursEn: '11:00–23:00',
-  url: 'https://yuum.jp',
+  url: 'https://www.yuum.jp/',
 }
 
 export default async function ServicesPage({ params }: Props) {

@@ -44,6 +44,25 @@ export const overviewsJa = [
     ),
   },
   {
+    label: '直営店舗',
+    content: (
+      <div>
+        <p className="font-semibold">
+          <a
+            href="https://www.yuum.jp/"
+            target="_blank"
+            rel="noopener"
+            className="underline underline-offset-4"
+          >
+            YUUM CAFE&amp;DINING
+          </a>
+        </p>
+        <p>〒103-0022</p>
+        <p>東京都中央区日本橋室町3-2-1 コレド室町テラス 1F</p>
+      </div>
+    ),
+  },
+  {
     label: '主要取引銀行',
     content: (
       <ul className="list-disc pl-6">
@@ -98,6 +117,25 @@ export const overviewsEn = [
           <p>107-0052</p>
           <p>9-7-2 Akasaka, Minato-ku, Tokyo</p>
         </div>
+      </div>
+    ),
+  },
+  {
+    label: 'Our Restaurant',
+    content: (
+      <div>
+        <p className="font-semibold">
+          <a
+            href="https://www.yuum.jp/"
+            target="_blank"
+            rel="noopener"
+            className="underline underline-offset-4"
+          >
+            YUUM CAFE&amp;DINING
+          </a>
+        </p>
+        <p>COREDO Muromachi Terrace 1F</p>
+        <p>3-2-1 Nihonbashi-Muromachi, Chuo-ku, Tokyo 103-0022</p>
       </div>
     ),
   },
