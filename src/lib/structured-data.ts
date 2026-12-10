@@ -8,6 +8,28 @@ const ORGANIZATION_DESCRIPTION = {
   en: 'MUSICO Inc. is a Tokyo-based Hospitality Innovation Firm. We operate office cafés, employee dining, and executive dining for corporations including global financial institutions, and provide catering, AI/DX solutions for the hospitality industry, talent solutions, and regional revitalization support. Our strength is designing and implementing food, space, operations, and technology as one continuous system.',
 } as const
 
+// 直営店舗。@id は yuum.jp 側の正規アドレスに合わせる（表記を変えると別の店として扱われる）。
+const OWNED_RESTAURANT_URL = 'https://www.yuum.jp/'
+
+const ownedRestaurantJsonLd = (language: Language) => ({
+  '@type': 'Restaurant',
+  '@id': `${OWNED_RESTAURANT_URL}#restaurant`,
+  name: 'YUUM CAFE&DINING',
+  url: OWNED_RESTAURANT_URL,
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: '103-0022',
+    addressRegion: language === 'ja' ? '東京都' : 'Tokyo',
+    addressLocality: language === 'ja' ? '中央区' : 'Chuo-ku',
+    streetAddress:
+      language === 'ja'
+        ? '日本橋室町3-2-1 コレド室町テラス 1F'
+        : '3-2-1 Nihonbashi-Muromachi, COREDO Muromachi Terrace 1F',
+    addressCountry: 'JP',
+  },
+  parentOrganization: { '@id': `${BASE_URL}/#organization` },
+})
+
 export const organizationJsonLd = (language: Language) => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -35,6 +57,7 @@ export const organizationJsonLd = (language: Language) => ({
     'https://www.wantedly.com/companies/company_3531768',
     'https://prtimes.jp/main/html/searchrlp/company_id/175599',
   ],
+  subOrganization: [ownedRestaurantJsonLd(language)],
 })
 
 export const webSiteJsonLd = (language: Language) => ({
