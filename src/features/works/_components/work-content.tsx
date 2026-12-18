@@ -7,9 +7,9 @@ import { fetchWorkDetail } from '@/services/works/fetch-work-detail'
 import type { WorkItem } from '@/services/works/types'
 import parse from 'html-react-parser'
 import Image from 'next/image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Button } from '@/components/button'
+import { CaseLink } from '@/components/site-event'
+import { consultation } from './case-paths'
 import { RelatedServices } from './related-services'
 
 type Props = {
@@ -123,13 +123,14 @@ export const WorkArticle = ({ work, language }: ArticleProps) => {
               ? '現場の課題をお聞かせください。最適な支援範囲をご提案します。提案・売り込みは一切なし、まずは率直にお話ししましょう。'
               : "Tell us what you're facing on the floor. We'll propose the right scope of support — no pitch, no sales, just a candid conversation."}
           </p>
-          <Link href={`/${language}/contact`}>
-            <Button
-              type="button"
-              text={language === 'ja' ? 'お問い合わせはこちら →' : 'Contact Us →'}
-              className="rounded-full bg-paper text-darkNavy border border-paper px-8 py-3 hover:opacity-80 duration-300 font-roboto w-fit"
-            />
-          </Link>
+          <CaseLink
+            placement="detail"
+            slug={slug}
+            href={`/${language}/contact`}
+            className="rounded-full bg-paper text-darkNavy border border-paper px-6 py-3 hover:opacity-80 duration-300 font-roboto max-w-full"
+          >
+            {language === 'ja' ? (consultation.get(slug) ?? 'お問い合わせはこちら') : 'Contact Us'} →
+          </CaseLink>
         </div>
       </div>
       <BreadCrumbs

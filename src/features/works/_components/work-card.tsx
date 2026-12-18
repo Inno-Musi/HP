@@ -1,14 +1,15 @@
 import type { WorkItem } from '@/services/works/types'
 import Image from 'next/image'
-import Link from 'next/link'
+import { CaseLink } from '@/components/site-event'
 
 type Props = {
   work: WorkItem
   language: 'ja' | 'en'
+  placement?: 'home' | 'works'
   href?: string
 }
 
-export const WorkCard = ({ work, language, href }: Props) => {
+export const WorkCard = ({ work, language, href, placement = 'works' }: Props) => {
   const cmsImage = language === 'en' ? work.imageEn || work.image : work.image
   // Fallback to a repo-hosted image keyed by slug when the CMS has none.
   const imageUrl =
@@ -49,8 +50,8 @@ export const WorkCard = ({ work, language, href }: Props) => {
   if (!href) return card
 
   return (
-    <Link href={href} className="block h-full hover:opacity-80 duration-300">
+    <CaseLink slug={work.slug ?? work.id} placement={placement} href={href} className="block h-full hover:opacity-80 duration-300">
       {card}
-    </Link>
+    </CaseLink>
   )
 }
