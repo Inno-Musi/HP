@@ -3,6 +3,7 @@
 import { createErrorToast, type FormActionState } from '@/lib/form-action'
 import { sendEmailNotification } from '@/services/email/send-email-notification'
 import { notifyGoogleChat } from '@/services/google-chat/notify-google-chat'
+import { markContactSent } from '../_helpers/mark-contact-sent'
 import { redirect } from 'next/navigation'
 import { schemaContactFormJa } from '../_helpers/schema-contact-form-ja'
 
@@ -96,5 +97,6 @@ export const submitContactFormJa = async (
     }
   }
 
+  await markContactSent('ja', inquiryType)
   redirect('/ja/contact/completed')
 }
