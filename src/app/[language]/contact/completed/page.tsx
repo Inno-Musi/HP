@@ -1,3 +1,4 @@
+import { ContactReceipt } from '@/components/site-event'
 import { BreadCrumbs } from '@/components/bread-crumbs'
 import { GeometricBackground } from '@/components/geometric-background'
 import { buildMetadata } from '@/lib/metadata'
@@ -40,6 +41,7 @@ export default async function ContactCompletedPage({ params }: Props) {
 
   return (
     <>
+      <ContactReceipt language={language} />
       <GeometricBackground className="fixed" />
       <div className="py-[100px] md:py-[160px] px-4">
         <div className="bg-paper max-w-[800px] w-full mx-auto px-4 md:px-10 py-8 md:py-10 rounded-md flex flex-col gap-y-6 text-center">
