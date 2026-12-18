@@ -1,3 +1,4 @@
+import { RelatedCases } from '@/features/works/_components/case-paths'
 import { BreadCrumbs } from '@/components/bread-crumbs'
 import { Button } from '@/components/button'
 import { JsonLd } from '@/components/json-ld'
@@ -91,6 +92,8 @@ export const InsightContent = async ({ language, slug }: Props) => {
             </p>
           )}
         </div>
+
+        {language === 'ja' && <RelatedCases article={slug} />}
 
         <div className="flex flex-col gap-y-5 bg-darkNavy rounded-md px-8 md:px-12 py-10 md:py-12 text-white text-center items-center">
           <p className="text-xl md:text-2xl font-display">
