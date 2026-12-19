@@ -1,3 +1,4 @@
+import { featuredWorks } from '@/features/works/_components/case-paths'
 import { Button } from '@/components/button'
 import { MotionUp } from '@/components/motion-up'
 import { WorkCard } from '@/features/works/_components/work-card'
@@ -9,12 +10,13 @@ type Props = {
 }
 
 export const SectionWorks = async ({ language }: Props) => {
-  const FETCH_LIMIT = 3
+  const FETCH_LIMIT = language === 'ja' ? 100 : 3
   const res = await fetchWorksList({
     limit: FETCH_LIMIT,
     orders: '-publishedAt',
   })
-  const { contents: worksList } = res
+  const worksList = language === 'ja' ? featuredWorks(res.contents) : res.contents
+  if (!worksList.length) return null
 
   return (
     <div className="flex flex-col gap-y-10 items-center">
@@ -33,6 +35,7 @@ export const SectionWorks = async ({ language }: Props) => {
           <MotionUp key={work.id}>
             <WorkCard
               work={work}
+              placement="home"
               language={language}
               href={work.slug ? `/${language}/works/${work.slug}` : undefined}
             />
@@ -43,7 +46,7 @@ export const SectionWorks = async ({ language }: Props) => {
         <Link href={`/${language}/works`}>
           <Button
             type="button"
-            text="See More"
+            text={language === 'ja' ? 'すべての事例を見る' : 'See More'}
             className="rounded-full bg-paper text-darkNavy border border-darkNavy py-3 px-12 hover:opacity-100 hover:bg-darkNavy hover:text-white duration-300 text-lg font-roboto"
           />
         </Link>

@@ -1,3 +1,4 @@
+import { RelatedCases } from '@/features/works/_components/case-paths'
 import { BreadCrumbs } from '@/components/bread-crumbs'
 import { Button } from '@/components/button'
 import { JsonLd } from '@/components/json-ld'
@@ -316,6 +317,8 @@ export default async function AboutPage({ params }: Props) {
               ))}
             </div>
           </div>
+
+          {language === 'ja' && <RelatedCases />}
 
           {/* CTA */}
           <div className="flex flex-col gap-y-6 max-w-[800px] lg:max-w-[1000px] w-full mx-auto bg-darkNavy rounded-md px-8 md:px-12 py-12 text-white text-center items-center">
