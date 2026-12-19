@@ -20,7 +20,7 @@ export function featuredWorks(works: WorkItem[]) {
 
 const articles = new Map([
   ['office-cafe-introduction-guide', { slug: cafe, title: '米国系金融機関のオフィスカフェ運営を見る' }],
-  ['employee-cafeteria-launch', { slug: relocation, title: '1,000名を超えるオフィスで食堂とカフェを立ち上げた事例' }],
+  ['employee-cafeteria-launch', { slug: relocation, title: '1,000名以上のオフィスで食堂とカフェを立ち上げた事例' }],
   ['employee-cafeteria-outsourcing', { slug: relocation, title: 'オフィス移転で、設計から運営までどこを委託したか' }],
   ['what-is-executive-dining', { slug: dining, title: '投資銀行で役員ダイニングとカフェを一緒に運営した事例' }],
 ])
@@ -37,7 +37,7 @@ export async function RelatedCases({ article }: { article?: string }) {
   if (article && !match) return null
   const choices = match ? [match] : [
     { slug: cafe, title: '米国系金融機関のオフィスカフェ運営' },
-    { slug: relocation, title: '1,000名を超えるオフィスの移転と食堂・カフェの立ち上げ' },
+    { slug: relocation, title: '1,000名以上のオフィスの移転と食堂・カフェの立ち上げ' },
   ]
   const available = await Promise.all(choices.map(async (item) =>
     (await fetchWorkDetail(item.slug))?.slug === item.slug ? item : null))
