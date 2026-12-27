@@ -327,6 +327,18 @@ export default async function CorporateFoodPage({ params }: Props) {
                 </div>
               ))}
             </div>
+            {language === 'ja' && (
+              <p className="text-sm text-muted leading-relaxed text-center">
+                任せられる業務の範囲や費用の考え方は、
+                <Link
+                  href={`/${language}/insights/employee-cafeteria-outsourcing`}
+                  className="text-darkNavy font-semibold underline underline-offset-2 hover:opacity-80"
+                >
+                  社員食堂の運営委託
+                </Link>
+                の記事で解説しています。
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col gap-y-8 max-w-[800px] lg:max-w-[1000px] w-full mx-auto">
