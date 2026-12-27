@@ -13,7 +13,10 @@ export async function markContactSent(language: 'ja' | 'en', inquiryType: string
   if (!process.env.GA_ID && !process.env.GTM_ID) return
   const jar = await cookies()
   jar.set('musico_sent', categories.get(inquiryType) ?? 'other', {
-    path: `/${language}/contact/completed`,
+    // The form navigates client-side, and Chrome keeps matching document.cookie
+    // against the URL the document was loaded from. A cookie scoped to the
+    // completion page is therefore unreadable there.
+    path: '/',
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
     maxAge: 60,
