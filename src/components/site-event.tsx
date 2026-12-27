@@ -57,7 +57,7 @@ export function ContactReceipt({ language }: { language: 'ja' | 'en' }) {
   useEffect(() => {
     const match = document.cookie.match(/(?:^|; *)musico_sent=(service|partner|trade|other)(?:;|$)/)
     if (!match) return
-    document.cookie = `musico_sent=; Max-Age=0; Path=/${language}/contact/completed; SameSite=Lax`
+    document.cookie = 'musico_sent=; Max-Age=0; Path=/; SameSite=Lax'
     track('contact_success', { inquiry_category: match[1], language })
   }, [language])
   return null
