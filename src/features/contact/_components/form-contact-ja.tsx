@@ -103,6 +103,9 @@ export const FormContactJa = () => {
           language="ja"
           defaultValue={actionState?.formObject?.inquiryType}
         />
+        <p className="text-xs leading-5">
+          当社へのサービスのご案内は「営業・サービスのご案内」をお選びください。内容によりご返信を差し上げない場合があります。
+        </p>
         <ErrorMessage error={actionState?.errors?.inquiryType} />
       </div>
       <div className="flex flex-col gap-y-1">

@@ -5,6 +5,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { salesInquiryType } from '../_helpers/sales-inquiry'
 
 type Props = {
   language: 'en' | 'ja'
@@ -24,6 +25,7 @@ const inquiryTypes = [
     labelJa: '新規取引のお申込',
     labelEn: 'Application for new business',
   },
+  salesInquiryType,
   {
     labelJa: 'その他',
     labelEn: 'Other',

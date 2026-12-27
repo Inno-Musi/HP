@@ -9,6 +9,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/ja/contact/completed',
           '/en/contact/completed',
+          '/ja/contact/received',
+          '/en/contact/received',
           '/ja/materials/completed',
           '/en/materials/completed',
           '/ja/works/preview',

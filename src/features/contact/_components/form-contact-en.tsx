@@ -91,6 +91,9 @@ export const FormContactEn = () => {
           language="en"
           defaultValue={actionState?.formObject?.inquiryType}
         />
+        <p className="text-xs leading-5">
+          If you are offering a service to us, please select “Sales / service proposals”. We may not be able to reply to every proposal.
+        </p>
         <ErrorMessage error={actionState?.errors?.inquiryType} />
       </div>
       <div className="flex flex-col gap-y-1">
