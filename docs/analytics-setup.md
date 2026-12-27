@@ -51,6 +51,7 @@
 - お問い合わせフォーム送信成功時、サイトは **`/ja/contact/completed`（EN: `/en/contact/completed`）** にリダイレクトします
 - GA4「管理」→「イベント」→ `/contact/completed` への `page_view` を**キーイベント（コンバージョン）**として登録
   - 具体的には、GA4で「イベントを作成」→ 条件 `page_location` が `contact/completed` を含む → イベント名 `generate_lead` → これをキーイベント化
+- お問い合わせ種別が「営業・サービスのご案内」の送信は `/ja/contact/received`（EN: `/en/contact/received`）へ遷移し、`generate_lead` に数えません。条件を `contact` だけに広げないでください
 - これで**追加コードなしで問い合わせ完了を計測**できます（フォームは既にcompletedへ遷移するため）
 
 ### 5.（任意）Microsoft Clarity でヒートマップ

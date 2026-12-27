@@ -4,6 +4,7 @@ import { createErrorToast, type FormActionState } from '@/lib/form-action'
 import { sendEmailNotification } from '@/services/email/send-email-notification'
 import { notifyGoogleChat } from '@/services/google-chat/notify-google-chat'
 import { markContactSent } from '../_helpers/mark-contact-sent'
+import { isSalesInquiry, salesTag } from '../_helpers/sales-inquiry'
 import { redirect } from 'next/navigation'
 import { schemaContactFormEn } from '../_helpers/schema-contact-form-en'
 
@@ -56,7 +57,7 @@ export const submitContactFormEn = async (
 
   const [chatResult, emailResult] = await Promise.all([
     notifyGoogleChat(
-      `お問い合わせがありました
+      `${salesTag(inquiryType, inquiryDetails)}お問い合わせがありました
       【名前】: ${firstName} ${middleName ? `${middleName} ` : ''} ${lastName}
       【所属】: ${affiliation}
       【メールアドレス】: ${email}
@@ -93,6 +94,10 @@ export const submitContactFormEn = async (
       formObject,
     }
   }
+
+  // GA4 の generate_lead は URL に contact/completed を含む表示で発火する。
+  // 営業は成果に数えないため、同じ画面を別 URL で表示する。
+  if (isSalesInquiry(inquiryType)) redirect('/en/contact/received')
 
   await markContactSent('en', inquiryType)
   redirect('/en/contact/completed')
