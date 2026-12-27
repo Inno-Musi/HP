@@ -99,7 +99,7 @@ export const submitContactFormJa = async (
   }
 
   // GA4 の generate_lead は URL に contact/completed を含む表示で発火する。
-  // 営業は成果に数えないため、同じ画面を別 URL で表示する。
+  // 営業は成果に数えないため、別 URL の完了画面へ送る。
   if (isSalesInquiry(inquiryType)) redirect('/ja/contact/received')
 
   await markContactSent('ja', inquiryType)
