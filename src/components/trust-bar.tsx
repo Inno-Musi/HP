@@ -82,9 +82,9 @@ export const companyTrustSectors: readonly Sector[] = [
 
 export const companyTrustStats: readonly Stat[] = [
   {
-    valueJa: '1,000名以上',
+    valueJa: '在籍1,000名以上',
     valueEn: '1,000+',
-    labelJa: '規模のオフィスF&Bを運営',
+    labelJa: '規模のオフィスでF&Bを運営',
     labelEn: 'person office F&B operated',
   },
   {
