@@ -33,7 +33,7 @@ const BULLETS = {
   ja: [
     '外資・大手企業でのオフィスカフェ／社員食堂／エグゼクティブダイニングの運営実績',
     '企画・立ち上げから日々の運営・改善までの支援範囲',
-    'ホスピタリティ業界向けAI/DX、人材支援を含む事業領域の全体像',
+    '構想・事業推進の支援と、フードオペレーションの2つの事業の全体像',
   ],
   en: [
     'Track record across office cafés, employee dining, and executive dining for global and large enterprises',

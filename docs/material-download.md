@@ -25,7 +25,7 @@ GA4実測（2026-06-27〜07-24・28日）:
 | `/[language]/materials` | 資料の内容説明＋3項目フォーム |
 | `/[language]/materials/completed` | 完了＋PDFダウンロードボタン（`robots: noindex`／robots.txtでも disallow） |
 | `src/features/materials/` | schema / server action / フォーム |
-| `public/materials/musico-company-profile.pdf` | 配布する実ファイル（**未配置**） |
+| `public/materials/musico-company-profile.pdf` | 配布する実ファイル（12ページ・2026年12月版） |
 
 通知は問い合わせと同じ経路（Google Chat＋メール）に流し、種別を「資料ダウンロード」にして区別する。
 既に見ている受信箱に届くのが最も確実なため、新しい通知先は作らない。
@@ -40,13 +40,11 @@ GA4実測（2026-06-27〜07-24・28日）:
 
 ## 配布するPDFについて
 
-`public/materials/musico-company-profile.pdf` は**公開配布用に新規作成**したもの（14ページ）。
-生成元は `C:\Users\black\scratch\pptx-runs\20260726_MUSICO会社紹介資料_公開版\`
-（pptx・build.py・PDF）。雛形v3準拠、`musico-pptx` skillで生成。
+`public/materials/musico-company-profile.pdf` は**公開配布用に新規作成**したもの（12ページ・2026年12月版）。
+2026-12-28 に、旧デザインの14ページ版（2026年7月作成）から差し替えた。元のpptxは社内で保管。
 
-**素材はすべて公開サイト（musico.co.jp）掲載の情報のみ**。新規の開示情報はゼロ。
-実績はサイト掲載済みの匿名化表現（「米系投資銀行」等）のまま。写真はサイトで配信中の
-画像と雛形の写真のみ。Confidential表記・年度表記は入れていない。
+実績のお客様名は伏せ、「米国系投資銀行」等の匿名の表現にしている。掲載の数字は、
+公開してよいことを社内で確認済み。写真は自社の料理と自社店舗のみ。社外秘の表記は入れていない。
 
 ### なぜ既存の会社紹介資料を使わなかったか
 
