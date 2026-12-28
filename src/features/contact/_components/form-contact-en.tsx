@@ -4,6 +4,7 @@ import { Button } from '@/components/button'
 import { ErrorMessage } from '@/components/error-message'
 import { Input } from '@/components/input'
 import { Label } from '@/components/label'
+import { SendError } from '@/components/send-error'
 import { Textarea } from '@/components/textarea'
 import { useActionState } from 'react'
 import { submitContactFormEn } from '../_actions/submit-contact-form-en'
@@ -107,6 +108,7 @@ export const FormContactEn = () => {
         />
         <ErrorMessage error={actionState?.errors?.inquiryDetails} />
       </div>
+      {!isPending && <SendError toast={actionState?.toast} />}
       <Button
         text={isPending ? 'Sending...' : 'Submit'}
         className="rounded-full px-20 py-4 text-lg mx-auto"

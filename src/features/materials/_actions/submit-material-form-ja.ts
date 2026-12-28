@@ -67,7 +67,9 @@ export const submitMaterialFormJa = async (
 
   if (chatResult.status === 'error' && emailResult.status === 'error') {
     return {
-      toast: createErrorToast('送信に失敗しました。'),
+      toast: createErrorToast(
+        '送信できませんでした。時間をおいて再度お試しいただくか、info@musico.co.jp までご連絡ください。',
+      ),
       formObject,
     }
   }
