@@ -1,7 +1,8 @@
 import { BreadCrumbs } from '@/components/bread-crumbs'
 import { JsonLd } from '@/components/json-ld'
 import dayjs from '@/lib/dayjs'
-import { articleJsonLd } from '@/lib/structured-data'
+import { articleJsonLd, faqPageFromContentJsonLd } from '@/lib/structured-data'
+import { extractFaqFromHtml } from '@/helpers/extract-faq'
 import { removeHtmlTag } from '@/helpers/remove-html-tag'
 import { fetchWorkDetail } from '@/services/works/fetch-work-detail'
 import type { WorkItem } from '@/services/works/types'
@@ -53,6 +54,9 @@ export const WorkArticle = ({ work, language }: ArticleProps) => {
     : imageUrl
       ? `https://www.musico.co.jp${imageUrl}`
       : undefined
+  const url = `https://www.musico.co.jp/${language}/works/${slug}`
+  // 本文に「よくあるご質問」の節がある事例だけ FAQPage を出す（insights と同じ仕組み）
+  const faqs = extractFaqFromHtml(content)
 
   return (
     <div className="bg-ivory">
@@ -62,12 +66,15 @@ export const WorkArticle = ({ work, language }: ArticleProps) => {
           description: description
             ? removeHtmlTag(description).slice(0, 160)
             : undefined,
-          url: `https://www.musico.co.jp/${language}/works/${slug}`,
+          url,
           image: absoluteImage,
           datePublished: work.publishedAt,
           dateModified: work.revisedAt ?? work.publishedAt,
         })}
       />
+      {faqs.length > 0 && (
+        <JsonLd data={faqPageFromContentJsonLd(url, faqs)} />
+      )}
       <div className="py-24 md:py-32 w-[900px] max-w-[calc(100vw-32px)] mx-auto flex flex-col gap-y-10 md:gap-y-12">
         <div className="flex flex-col gap-y-4 text-center">
           {category && (
