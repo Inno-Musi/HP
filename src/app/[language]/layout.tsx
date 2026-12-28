@@ -9,9 +9,12 @@ import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 import { Fraunces, Roboto, Sawarabi_Gothic, Shippori_Mincho } from 'next/font/google'
 import { twMerge } from 'tailwind-merge'
 
+// 日本語フォントは100以上のファイルに分割されて配信される。preload すると全ファイルが
+// 先読みされるため止め、ページ内の文字に必要な分だけをブラウザに読み込ませる。
 const sawarabiGothic = Sawarabi_Gothic({
   subsets: ['latin'],
   weight: '400',
+  preload: false,
   variable: '--font-sawarabi-gothic',
 })
 
@@ -33,6 +36,7 @@ const fraunces = Fraunces({
 const shipporiMincho = Shippori_Mincho({
   subsets: ['latin'],
   weight: ['500', '600'],
+  preload: false,
   variable: '--font-shippori',
 })
 
