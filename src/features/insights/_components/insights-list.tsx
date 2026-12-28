@@ -7,12 +7,15 @@ type Props = {
   language: 'ja' | 'en'
 }
 
-const InsightCard = ({
+export const InsightCard = ({
   insight,
   language,
+  as: Heading = 'h2',
 }: {
   insight: InsightItem
   language: 'ja' | 'en'
+  /** 見出しの階層。節の見出し（h2）の下に置くときは 'h3'。 */
+  as?: 'h2' | 'h3'
 }) => {
   const title =
     language === 'ja' ? insight.titleJa : insight.titleEn || insight.titleJa
@@ -30,7 +33,7 @@ const InsightCard = ({
   return (
     <Link
       href={`/${language}/insights/${insight.slug}`}
-      className="group flex flex-col gap-y-3 bg-paper rounded-md px-6 py-6 border border-hairline hover:border-brass transition-colors duration-300"
+      className="group flex h-full flex-col gap-y-3 bg-paper rounded-md px-6 py-6 border border-hairline hover:border-brass transition-colors duration-300"
     >
       <div className="flex items-center gap-x-3 text-xs font-roboto tracking-widest uppercase">
         {category && <span className="text-brass">{category}</span>}
@@ -40,9 +43,9 @@ const InsightCard = ({
           </span>
         )}
       </div>
-      <h2 className="font-display text-lg md:text-xl text-darkNavy leading-snug group-hover:underline underline-offset-4 decoration-brass/40">
+      <Heading className="font-display text-lg md:text-xl text-darkNavy leading-snug group-hover:underline underline-offset-4 decoration-brass/40">
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p className="text-sm text-muted leading-relaxed line-clamp-3">
           {description}

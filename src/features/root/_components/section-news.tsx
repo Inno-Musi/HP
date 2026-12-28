@@ -21,7 +21,7 @@ export const SectionNews = async ({ language }: Props) => {
       <MotionUp>
         <div className="text-center">
           <p className="text-6xl font-medium text-darkNavy font-roboto">NEWS</p>
-          {language === 'ja' && <p className="text-lg font-medium">お知らせ</p>}
+          {language === 'ja' && <h2 className="text-lg font-medium">お知らせ</h2>}
         </div>
       </MotionUp>
       <MotionUp>

@@ -7,10 +7,11 @@ const relocation = 'enterprise-office-relocation-fb'
 const dining = 'us-ibank-executive-dining'
 const ordering = 'inventory-ordering-platform'
 
+// 日本語トップに出す3本。会社の実績として閲覧の多い食の事例を並べる。
 export function featuredWorks(works: WorkItem[]) {
   const bySlug = new Map(works.filter((w) => w.slug).map((w) => [w.slug, w]))
   const selected = []
-  for (const slug of [cafe, relocation, ordering]) {
+  for (const slug of [cafe, dining, relocation]) {
     const work = bySlug.get(slug)
     if (work) selected.push(work)
     bySlug.delete(slug)

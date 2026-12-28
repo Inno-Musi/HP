@@ -5,9 +5,10 @@ type Sector = {
 
 type Stat = {
   valueJa: string
-  valueEn: string
   labelJa: string
-  labelEn: string
+  /** 日本語ページだけで使う数字は英語を省略できる。 */
+  valueEn?: string
+  labelEn?: string
 }
 
 type Props = {
@@ -59,7 +60,7 @@ export const TrustBar = ({
                 <p className="text-xl md:text-2xl font-bold text-darkNavy">
                   {language === 'ja' ? st.valueJa : st.valueEn}
                 </p>
-                <p className="text-xs md:text-sm text-muted leading-relaxed">
+                <p className="text-xs md:text-sm text-muted leading-relaxed whitespace-pre-line">
                   {language === 'ja' ? st.labelJa : st.labelEn}
                 </p>
               </div>
@@ -98,5 +99,22 @@ export const companyTrustStats: readonly Stat[] = [
     valueEn: 'Multilingual',
     labelJa: 'グローバル基準の接遇',
     labelEn: 'global-standard service',
+  },
+]
+
+// 日本語トップ専用。会社紹介資料（2026年12月版）に載せた数字と同じ条件で書く。
+// 条件（対象の企業・期間）を外すと別の意味になるため、数字だけを残さないこと。
+export const homeTrustStatsJa: readonly Stat[] = [
+  {
+    valueJa: '約50件',
+    labelJa: '外資系企業オフィスでの\nイベント・ケータリング（2026年度）',
+  },
+  {
+    valueJa: '2か月',
+    labelJa: '米国系金融機関の\nカフェ・社員食堂の開業までの期間',
+  },
+  {
+    valueJa: '延べ約2,350食',
+    labelJa: '都内IT企業オフィスの朝食プログラム\n（2026年8月・計11回）',
   },
 ]
