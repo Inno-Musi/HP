@@ -193,11 +193,11 @@ const works = [
     categoryJa: 'コーポレートF&B / オフィスホスピタリティ',
     categoryEn: 'Corporate F&B / Office Hospitality',
     descriptionJa:
-      '大手企業のオフィス移転に伴うF&B部門を、設計支援から運営定着まで一気通貫でプロジェクトマネジメント。1000名以上規模で稼働。',
+      '大手企業のオフィス移転に伴うF&B部門を、設計支援から運営定着まで一気通貫でプロジェクトマネジメント。在籍1,000名以上のオフィスで稼働。',
     descriptionEn:
       'End-to-end project management of the F&B function for a large enterprise office relocation — from design support to operational rollout at 1,000+ scale.',
     summaryJa:
-      '大手エンタープライズ企業のオフィス移転に伴うF&B部門（社員食堂・カフェ・接遇ラウンジ・ケータリング）の全体プロジェクトマネジメントを担当。設計支援から現場運営の定着までを一気通貫で担い、1000名以上規模のオフィスで稼働させました。\nオフィス移転におけるF&Bは、単なる食堂運営ではありません。設計段階から動線・コンセプト・スタッフ体験までを統合的にデザインし、移転後の社員満足度・利用率を高める「体験インフラ」として設計する必要があります。設計会社・メーカー・卸・管理会社・クライアント総務と連携しながら、F&B視点でのオフィス全体最適化に貢献しました。',
+      '大手エンタープライズ企業のオフィス移転に伴うF&B部門（社員食堂・カフェ・接遇ラウンジ・ケータリング）の全体プロジェクトマネジメントを担当。設計支援から現場運営の定着までを一気通貫で担い、在籍1,000名以上のオフィスで稼働させました。\nオフィス移転におけるF&Bは、単なる食堂運営ではありません。設計段階から動線・コンセプト・スタッフ体験までを統合的にデザインし、移転後の社員満足度・利用率を高める「体験インフラ」として設計する必要があります。設計会社・メーカー・卸・管理会社・クライアント総務と連携しながら、F&B視点でのオフィス全体最適化に貢献しました。',
     summaryEn:
       'We led the overall project management of the F&B function (employee cafeteria, café, reception lounge, catering) for a large enterprise’s office relocation, owning everything from design support to operational rollout at an office of 1,000+ people.\nF&B in an office relocation is not mere cafeteria operation. From the design stage, flow lines, concept, and staff experience must be designed holistically as an "experience infrastructure" that raises post-move employee satisfaction and utilization. Working with the design firm, manufacturers, distributors, the property manager, and the client’s general-affairs team, we contributed to whole-office optimization from an F&B perspective.',
     initiativesJa: [
