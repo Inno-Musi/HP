@@ -7,9 +7,11 @@ type Props = {
   language: 'ja' | 'en'
   placement?: 'home' | 'works'
   href?: string
+  /** 画像の表示幅。指定すると画面幅より大きい画像を読み込まずに済む。 */
+  sizes?: string
 }
 
-export const WorkCard = ({ work, language, href, placement = 'works' }: Props) => {
+export const WorkCard = ({ work, language, href, placement = 'works', sizes }: Props) => {
   const cmsImage = language === 'en' ? work.imageEn || work.image : work.image
   // Fallback to a repo-hosted image keyed by slug when the CMS has none.
   const imageUrl =
@@ -26,7 +28,7 @@ export const WorkCard = ({ work, language, href, placement = 'works' }: Props) =
     <article className="bg-paper rounded-md overflow-hidden shadow-sm border border-hairline h-full">
       <div className="relative aspect-[16/10] bg-zinc-100">
         {imageUrl ? (
-          <Image src={imageUrl} alt={title} fill className="object-cover" />
+          <Image src={imageUrl} alt={title} fill sizes={sizes} className="object-cover" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-zinc-300 text-sm">
             No Image
