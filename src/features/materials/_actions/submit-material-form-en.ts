@@ -65,7 +65,9 @@ export const submitMaterialFormEn = async (
 
   if (chatResult.status === 'error' && emailResult.status === 'error') {
     return {
-      toast: createErrorToast('Failed to submit. Please try again.'),
+      toast: createErrorToast(
+        'Your request could not be sent. Please try again later, or contact us at info@musico.co.jp.',
+      ),
       formObject,
     }
   }

@@ -89,7 +89,9 @@ export const submitContactFormEn = async (
 
   if (chatResult.status === 'error' && emailResult.status === 'error') {
     return {
-      toast: createErrorToast('Failed to send contact form.'),
+      toast: createErrorToast(
+        'Your message could not be sent. Please try again later, or contact us at info@musico.co.jp.',
+      ),
       formObject,
     }
   }

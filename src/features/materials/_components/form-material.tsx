@@ -4,6 +4,7 @@ import { Button } from '@/components/button'
 import { ErrorMessage } from '@/components/error-message'
 import { Input } from '@/components/input'
 import { Label } from '@/components/label'
+import { SendError } from '@/components/send-error'
 import { useActionState } from 'react'
 import { submitMaterialFormEn } from '../_actions/submit-material-form-en'
 import { submitMaterialFormJa } from '../_actions/submit-material-form-ja'
@@ -82,6 +83,7 @@ export const FormMaterial = ({ language }: Props) => {
         />
         <ErrorMessage error={actionState?.errors?.email} />
       </div>
+      {!isPending && <SendError toast={actionState?.toast} />}
       <Button
         text={isPending ? t.submitting : t.submit}
         className="rounded-full px-12 py-4 text-base md:text-lg mx-auto"

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   Select,
   SelectContent,
@@ -31,8 +32,13 @@ const inquiryTypes = [
 ]
 
 export const SelectInquiryType = ({ language, defaultValue }: Props) => {
+  const [value, setValue] = useState(defaultValue ?? '')
+
+  // 送信後にReactがフォームをリセットすると、Selectが内部に持つ値だけ先頭の選択肢に戻り、
+  // 画面の表示と違う種別が再送信される。送る値は hidden で自前に持つ。
   return (
-    <Select name="inquiryType" defaultValue={defaultValue}>
+    <Select value={value} onValueChange={setValue}>
+      <input type="hidden" name="inquiryType" value={value} />
       <SelectTrigger className="border-gray">
         <SelectValue
           placeholder={language === 'ja' ? '選択してください' : 'Please select'}
