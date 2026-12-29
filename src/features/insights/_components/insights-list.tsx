@@ -1,5 +1,6 @@
 import dayjs from '@/lib/dayjs'
 import { fetchInsightsList } from '@/services/insights/fetch-insights-list'
+import { hasEnglish } from '@/services/insights/has-english'
 import type { InsightItem } from '@/services/insights/types'
 import Link from 'next/link'
 
@@ -56,8 +57,10 @@ const InsightCard = ({
 }
 
 export const InsightsList = async ({ language }: Props) => {
-  const data = await fetchInsightsList({ orders: '-publishedAt' })
-  const insights = data.contents
+  // limit を省くと microCMS の既定で10件までしか返らない
+  const data = await fetchInsightsList({ limit: 100, orders: '-publishedAt' })
+  const insights =
+    language === 'ja' ? data.contents : data.contents.filter(hasEnglish)
 
   if (insights.length === 0) {
     return (

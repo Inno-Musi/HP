@@ -13,6 +13,8 @@ type BuildMetadataArgs = {
   description?: string
   ogImage?: string
   ogType?: 'article' | 'website'
+  /** 英語版が無いページは false。hreflang から英語を外す */
+  hasEnglish?: boolean
 }
 
 // Canonical/hreflang always point at production so preview deploys never
@@ -24,6 +26,7 @@ export const buildMetadata = ({
   description,
   ogImage = DEFAULT_OG_IMAGE,
   ogType = 'website',
+  hasEnglish = true,
 }: BuildMetadataArgs): Metadata => {
   const suffix = path ? `/${path}` : ''
   const jaUrl = `${BASE_URL}/ja${suffix}`
@@ -38,7 +41,7 @@ export const buildMetadata = ({
       canonical,
       languages: {
         ja: jaUrl,
-        en: enUrl,
+        ...(hasEnglish && { en: enUrl }),
         'x-default': jaUrl,
       },
     },

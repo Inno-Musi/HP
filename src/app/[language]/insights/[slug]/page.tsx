@@ -3,6 +3,7 @@ import { removeHtmlTag } from '@/helpers/remove-html-tag'
 import { buildMetadata } from '@/lib/metadata'
 import { fetchInsightDetail } from '@/services/insights/fetch-insight'
 import { fetchInsightsList } from '@/services/insights/fetch-insights-list'
+import { hasEnglish } from '@/services/insights/has-english'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
@@ -13,11 +14,17 @@ type Props = {
 export const revalidate = 600
 
 export const generateStaticParams = async () => {
-  const data = await fetchInsightsList({ limit: 100, fields: ['slug'] })
+  const data = await fetchInsightsList({
+    limit: 100,
+    fields: ['slug', 'titleEn', 'contentEn'],
+  })
 
   return (['ja', 'en'] as const).flatMap((language) =>
     data.contents
-      .filter((insight) => insight.slug)
+      .filter(
+        (insight) =>
+          insight.slug && (language === 'ja' || hasEnglish(insight)),
+      )
       .map((insight) => ({ language, slug: insight.slug as string })),
   )
 }
@@ -26,7 +33,7 @@ export const generateMetadata = async ({ params }: Props) => {
   const { language, slug } = await params
   const insight = await fetchInsightDetail(slug)
 
-  if (!insight) {
+  if (!insight || (language === 'en' && !hasEnglish(insight))) {
     return {
       title:
         language === 'ja'
@@ -51,6 +58,7 @@ export const generateMetadata = async ({ params }: Props) => {
       ).trim(),
       ogImage: image,
       ogType: 'article',
+      hasEnglish: hasEnglish(insight),
     })
   }
 
@@ -77,7 +85,7 @@ export default async function InsightDetailPage({ params }: Props) {
   // （＝ソフト404）。fetch は Next にメモ化されるため追加コストは無い。
   const insight = await fetchInsightDetail(slug)
 
-  if (!insight) {
+  if (!insight || (language === 'en' && !hasEnglish(insight))) {
     notFound()
   }
 
