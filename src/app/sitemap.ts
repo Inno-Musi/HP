@@ -1,4 +1,5 @@
 import { fetchInsightsList } from '@/services/insights/fetch-insights-list'
+import { hasEnglish } from '@/services/insights/has-english'
 import { fetchNewsList } from '@/services/news/fetch-news-list'
 import { fetchWorksList } from '@/services/works/fetch-works-list'
 import type { MetadataRoute } from 'next'
@@ -30,10 +31,22 @@ const bilingualEntries = (
   path: string,
   priority: number,
   lastModified?: Date,
+  withEnglish = true,
 ): MetadataRoute.Sitemap => {
   const suffix = path ? `/${path}` : ''
   const jaUrl = `${BASE_URL}/ja${suffix}`
   const enUrl = `${BASE_URL}/en${suffix}`
+  if (!withEnglish) {
+    return [
+      {
+        url: jaUrl,
+        lastModified: lastModified ?? new Date(),
+        alternates: { languages: { ja: jaUrl } },
+        priority,
+      },
+    ]
+  }
+
   const alternates = { languages: { ja: jaUrl, en: enUrl } }
 
   return [
@@ -67,7 +80,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [works, news, insights] = await Promise.all([
     fetchWorksList({ limit: 100, fields: ['slug', 'publishedAt', 'revisedAt'] }),
     fetchNewsList({ limit: 100, fields: ['id', 'publishedAt', 'revisedAt'] }),
-    fetchInsightsList({ limit: 100, fields: ['slug', 'publishedAt', 'revisedAt'] }),
+    fetchInsightsList({
+      limit: 100,
+      fields: ['slug', 'publishedAt', 'revisedAt', 'titleEn', 'contentEn'],
+    }),
   ])
 
   return [
@@ -85,7 +101,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...insights.contents
       .filter((item) => item.slug)
       .flatMap((item) =>
-        bilingualEntries(`insights/${item.slug}`, 0.6, lastModifiedOf(item)),
+        bilingualEntries(
+          `insights/${item.slug}`,
+          0.6,
+          lastModifiedOf(item),
+          hasEnglish(item),
+        ),
       ),
   ]
 }
